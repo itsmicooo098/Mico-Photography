@@ -1,117 +1,223 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mico Photography</title>
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Firebase v8 -->
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mico Photography — Portrait &amp; Automotive Photographer in Bucharest</title>
+  <meta name="description" content="Portraits and automotive photography in Bucharest, Romania. Explore Mico’s portfolio and get in touch about a photoshoot or photo editing.">
+  <meta name="theme-color" content="#090909">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mico Photography — Bucharest, Romania">
+  <meta property="og:description" content="Explore Mico’s portrait and automotive photography in Bucharest and inquire about a shoot.">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=2">
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair-display-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=7">
+  <script defer src="js/content.js?v=7"></script>
+  <script defer src="js/contact.js?v=6"></script>
+  <script defer src="js/site.js?v=7"></script>
+  <script defer src="js/booking.js?v=6"></script>
 </head>
-
 <body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="Mico Photography home"><img src="assets/mico-photography.svg?v=3" width="76" height="44" alt="Mico Photography"></a>
+      <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <nav id="navigation" aria-label="Main">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#about">About Me</a>
+        <a class="contact-link" href="#contact">Contact <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+      </nav>
+    </div>
+  </header>
 
-<div id="content">
-
-    <!-- LOGO + TAGLINE -->
-    <header>
-        <img src="logo.png" alt="Logo" class="logo">
-        <div id="logo-shield"></div>
-
-        <p class="tagline">Welcome to my gallery — scroll to explore.</p>
-
-        <!-- SOCIAL ICONS -->
-        <div class="socials">
-            <a href="https://www.instagram.com/micophotography098/" target="_blank">
-                <img src="instagram.png" class="social-icon" alt="Instagram">
-            </a>
-            <a href="https://www.tiktok.com/@its.micooo098" target="_blank">
-                <img src="tiktok.png" class="social-icon" alt="TikTok">
-            </a>
-            <a href="https://uniteddrive.ro" target="_blank">
-                <img src="utd.png" class="social-icon utd" alt="United Drive">
-            </a>
+  <main id="main">
+    <section id="home" class="hero" aria-label="Featured photography" aria-roledescription="carousel">
+      <div class="hero-art" id="hero-art"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow" data-contact="location">Bucharest, Romania</div>
+          <h1>Stories in<br><em>still</em> frames.</h1>
+          <p>Portrait and automotive photography with a focus on light, character and detail.</p>
+          <div class="hero-actions">
+            <a class="button" href="#portfolio">Explore Portfolio <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button outline" href="#inquiry">Book a Photoshoot <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+          </div>
         </div>
-    </header>
-
-    <!-- ALBUM SECTION -->
-    <h2 class="portfolio-title">Albums</h2>
-    <div id="album-container" class="album-container"></div>
-
-    <!-- GALLERY VIEW (inside an album) -->
-    <div id="album-view" class="album-view hidden">
-        <button id="backToAlbums" class="back-btn">← Back to Albums</button>
-        <h2 id="albumViewTitle" class="album-view-title"></h2>
+        <div class="slider-controls">
+          <span class="sr-only" aria-live="polite" id="slide-notice"></span>
+          <div class="counter" aria-hidden="true">
+            <span id="current-slide"></span><span class="track"></span><span id="slide-count"></span>
+          </div>
+          <button type="button" class="round previous" aria-label="Previous featured photo">
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+          <button type="button" class="round next" aria-label="Next featured photo">
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+    <noscript><p class="wrap">Please enable JavaScript to view the photographs, services and booking form.</p></noscript>
+    <section id="portfolio" class="section portfolio" aria-labelledby="portfolio-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="portfolio-title">Selected work.</h2>
+          <div class="filters" role="group" aria-label="Filter portfolio">
+            <button type="button" data-filter="All" aria-pressed="true">All</button>
+            <button type="button" data-filter="Portraits" aria-pressed="false">Portraits</button>
+            <button type="button" data-filter="Automotive" aria-pressed="false">Automotive</button>
+          </div>
+        </div>
+        <span class="sr-only" role="status" id="gallery-notice"></span>
         <div id="gallery" class="gallery"></div>
+      </div>
+    </section>
+
+    <section id="services" class="section" aria-labelledby="service-title">
+      <div class="wrap">
+        <h2 id="service-title">Services.</h2>
+        <div class="service-columns">
+          <div>
+            <h3>Photography</h3>
+            <p>Choose individual portraits, outdoor lifestyle photos, candid shots or professional headshots. Car sessions can cover the exterior, interior and close-up details.</p>
+            <ul class="service-list" id="photography"></ul>
+          </div>
+          <div>
+            <h3>Photo editing</h3>
+            <p>Choose editing on its own or add it to a photoshoot. For a combined package, include the number of images you’d like edited in your inquiry.</p>
+            <ul class="service-list" id="editing"></ul>
+            <div class="editing-details"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-image"></div>
+        <div class="about-copy">
+          <div class="eyebrow">About me</div>
+          <h2 id="about-title">Hi, I’m <em>Mico.</em></h2>
+          <p>I’m a portrait and automotive photographer based in Bucharest. I like the way a familiar place can change in the last hour of daylight.</p>
+          <p>For portraits, I’ll help you find a comfortable way to stand, then give you room to move. Often it’s the moment between poses that feels most like you.</p>
+          <p>With cars, I like to start with the whole shape, then move in for the details you notice every time you get behind the wheel.</p>
+          <a class="text-link" href="#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="eyebrow">Contact</div>
+          <h2 id="contact-title">Let’s <em>talk.</em></h2>
+          <dl class="contact-info">
+            <div><dt>Email</dt><dd data-contact="email"></dd></div>
+            <div><dt>Instagram</dt><dd data-contact="instagram"></dd></div>
+            <div><dt>Location</dt><dd data-contact="location">Bucharest, Romania</dd></div>
+          </dl>
+        </div>
+
+        <form id="inquiry" method="post" aria-labelledby="inquiry-title">
+          <h3 id="inquiry-title">Booking inquiry</h3>
+          <p>Share your preferences below. Dates and times are subject to confirmation. Fields marked * are required.</p>
+          <div class="fields">
+            <label>Your name *
+              <input name="name" autocomplete="name" maxlength="100" required pattern=".*\S.*">
+            </label>
+            <label>Your email *
+              <input type="email" name="email" autocomplete="email" maxlength="150" required>
+            </label>
+            <label>Your phone <span>(optional)</span>
+              <input type="tel" name="phone" autocomplete="tel" maxlength="30">
+            </label>
+            <label>Photography category *
+              <select name="category" required>
+                <option value="">Choose category</option>
+                <option>Portraits</option>
+                <option>Automotive</option>
+              </select>
+            </label>
+            <label>Requested service *
+              <select name="service" required></select>
+            </label>
+            <label id="add-on">Add photo editing
+              <select name="editing"></select>
+            </label>
+            <label>Preferred date
+              <input type="date" name="date">
+            </label>
+            <label>Preferred time <span>(Bucharest)</span>
+              <input type="time" name="time">
+            </label>
+            <label class="wide">Photography location
+              <input name="location" maxlength="180" placeholder="Venue, neighborhood or open to suggestions">
+            </label>
+            <label class="wide">Additional information
+              <textarea name="message" rows="4" maxlength="1500" placeholder="Ideas for the shoot, number of photos or editing requests"></textarea>
+            </label>
+          </div>
+          <div class="submit-row">
+            <button type="submit" class="button" disabled><span>Prepare inquiry</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
+            <p id="submission-info"></p>
+          </div>
+          <p role="status" id="form-status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="#home" aria-label="Mico Photography home"><img src="assets/mico-photography.svg?v=3" width="76" height="44" alt="Mico Photography"></a>
+        <div class="footer-contacts">
+          <span data-contact="email"></span>
+          <span data-contact="instagram"></span>
+        </div>
+        <a class="top-link" href="#home">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Mico Photography</span>
+        <div><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a></div>
+      </div>
     </div>
+  </footer>
 
-    <!-- OWNER PANEL BUTTON -->
-    <footer>
-        <p>© 2025 Mico Photography. Coded & uploaded by Mico</p>
-    </footer>
-
-    <button id="ownerBtn" class="owner-btn">Panel</button>
-</div>
-
-<!-- OWNER PANEL MODAL -->
-<div id="ownerPanel" class="modal hidden">
-    <div class="modal-content">
-        <span id="closeOwnerPanel" class="close">&times;</span>
-
-        <h2>Owner Panel</h2>
-
-        <!-- TABS -->
-        <div class="owner-tabs">
-            <button class="owner-tab active" data-tab="albums">Albums</button>
-            <button class="owner-tab" data-tab="manage">Manage Album</button>
-        </div>
-
-        <!-- TAB: ALBUMS -->
-        <div id="tab-albums" class="owner-tab-content active">
-            <h3>Albums</h3>
-            <p class="small-note">
-                Create, view and delete albums. Click <b>Manage</b> to upload and edit photos inside an album.
-            </p>
-
-            <div class="album-create-row">
-                <input type="text" id="newAlbumName" placeholder="Album name">
-                <input type="file" id="albumCoverInput" accept="image/*">
-                <button id="createAlbumBtn" class="primary-btn">Create Album</button>
-            </div>
-            <p class="small-note">
-                If you don’t set a cover, a random photo from the album will be used.
-            </p>
-
-            <div id="ownerAlbumList" class="owner-album-list"></div>
-        </div>
-
-        <!-- TAB: MANAGE ALBUM -->
-        <div id="tab-manage" class="owner-tab-content">
-            <h3>Manage Album</h3>
-            <p id="manageAlbumHint" class="small-note">
-                Select an album from the <b>Albums</b> tab and click <b>Manage</b> to edit it here.
-            </p>
-
-            <div id="manageAlbumSection" class="manage-album-section hidden">
-                <h4 id="manageAlbumTitle"></h4>
-
-                <p class="small-note">
-                    Upload photos directly into this album. Images are automatically compressed for speed and to stay under Firestore limits.
-                </p>
-
-                <input type="file" id="albumUploadInput" accept="image/*" multiple>
-                <button id="albumUploadBtn" class="primary-btn">Upload to this album</button>
-
-                <h4 style="margin-top: 18px;">Photos in this album</h4>
-                <div id="albumManagePhotos" class="manage-photos"></div>
-            </div>
-        </div>
-
+  <dialog class="lightbox" aria-label="Photograph preview">
+    <div class="preview-header">
+      <span class="eyebrow" id="preview-count"></span>
+      <button class="round dismiss" type="button" autofocus aria-label="Close preview"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
     </div>
-</div>
+    <div id="preview-photo"></div>
+    <span class="sr-only" id="preview-notice" aria-live="polite"></span>
+    <div id="preview-error" role="status"></div>
+    <button class="round previous" type="button" aria-label="Previous photograph"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <button class="round next" type="button" aria-label="Next photograph"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </dialog>
 
-<script src="script.js"></script>
+  <dialog class="draft" aria-labelledby="draft-title">
+    <button class="round dismiss" type="button" aria-label="Close draft"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <h3 id="draft-title">Your inquiry</h3>
+    <p id="draft-info"></p>
+    <textarea readonly aria-label="Prepared inquiry" rows="10"></textarea>
+    <div class="draft-actions">
+      <a class="button" id="compose">Open email app <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+      <button type="button" id="copy">Copy text</button>
+    </div>
+    <p role="status" id="copy-status"></p>
+  </dialog>
 </body>
 </html>

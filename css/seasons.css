@@ -1,0 +1,124 @@
+.seasonal-scene {
+  position: absolute;
+  inset: 0 0 0 43%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 21%);
+}
+
+.seasonal-scene[data-season="winter"] {
+  background: radial-gradient(ellipse at 87% 1%, #e1eeff1a, transparent 65%);
+}
+
+.seasonal-scene[data-season="spring"] {
+  background: radial-gradient(ellipse at 85% 4%, #ffe1d922, transparent 65%);
+}
+
+.seasonal-scene[data-season="summer"] {
+  background: radial-gradient(ellipse at 91% -8%, #fff8df55, #ffdb951a 38%, transparent 72%);
+}
+
+.seasonal-scene[data-season="autumn"] {
+  background: radial-gradient(ellipse at 86% 0%, #ffc18120, transparent 68%);
+}
+
+.seasonal-particle {
+  position: absolute;
+  top: -4%;
+  left: var(--start);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #f0f7ff;
+  opacity: 0;
+  animation: seasonal-fall var(--duration) linear var(--delay) infinite;
+}
+
+[data-season="spring"] .seasonal-particle {
+  width: calc(var(--size) * .68);
+  border-radius: 68% 32% 67% 33%;
+  background: #f2c9c4;
+}
+
+[data-season="autumn"] .seasonal-particle {
+  width: calc(var(--size) * .65);
+  border-radius: 82% 0 82% 0;
+  background: linear-gradient(120deg, #ddae62, #a9552a);
+}
+
+[data-season="autumn"] .seasonal-particle:nth-child(even) {
+  background: linear-gradient(135deg, #f1c766, #ac742e);
+}
+
+.seasonal-scene[data-paused="true"] .seasonal-particle {
+  animation-play-state: paused;
+}
+
+@keyframes seasonal-fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(var(--angle)) }
+  18% { opacity: var(--strength) }
+  43% { transform: translate(var(--sway), 23vh) rotate(calc(var(--angle) + 60deg)) }
+  70% { opacity: var(--strength) }
+  100% { opacity: 0; transform: translate(var(--end), 59vh) rotate(calc(var(--angle) + 210deg)) }
+}
+
+.seasonal-toggle {
+  position: absolute;
+  top: 18px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  padding: 5px 10px;
+  border: 1px solid #ffffff50;
+  border-radius: 99px;
+  background: #090909dd;
+  color: #fafafa;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.seasonal-toggle:hover { border-color: #fff }
+
+.seasonal-toggle span {
+  position: relative;
+  width: 23px;
+  height: 13px;
+  border: 1px solid #ffffff77;
+  border-radius: 10px;
+}
+
+.seasonal-toggle span::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  background: #b7b7b7;
+  border-radius: 50%;
+  transition: transform .2s ease;
+}
+
+.seasonal-toggle[aria-pressed="true"] span { background: #ffffff3b }
+.seasonal-toggle[aria-pressed="true"] span::before {
+  transform: translateX(10px);
+  background: #fff;
+}
+
+@media (max-width: 760px) {
+  .seasonal-scene {
+    inset: 0 0 auto;
+    height: var(--photo);
+    mask-image: linear-gradient(#000 75%, transparent);
+  }
+  .seasonal-particle:nth-child(n + 11) { display: none }
+  .seasonal-toggle { top: 12px }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-particle { display: none }
+  .seasonal-toggle span::before { transition: none }
+}

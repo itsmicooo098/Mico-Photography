@@ -16,6 +16,8 @@
   <script defer src="js/content.js?v=8"></script>
   <script defer src="js/contact.js?v=6"></script>
   <script defer src="js/site.js?v=8"></script>
+  <link rel="stylesheet" href="css/seasons.css">
+  <script defer src="js/seasons.js"></script>
   <script defer src="js/booking.js?v=6"></script>
 </head>
 <body>
@@ -58,6 +60,7 @@
   <main id="main">
     <section id="home" class="hero" aria-label="Featured photography" aria-roledescription="carousel">
       <div class="hero-art" id="hero-art"></div>
+      <div class="seasonal-scene" aria-hidden="true" hidden></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <div class="eyebrow" data-contact="location">Bucharest, Romania</div>
@@ -68,6 +71,9 @@
             <a class="button outline" href="#inquiry">Book a Photoshoot <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
           </div>
         </div>
+        <button type="button" class="seasonal-toggle" aria-pressed="true" hidden>
+          Seasonal effects <span aria-hidden="true"></span>
+        </button>
         <div class="slider-controls">
           <span class="sr-only" aria-live="polite" id="slide-notice"></span>
           <button type="button" class="playback" aria-label="Play slideshow" hidden>

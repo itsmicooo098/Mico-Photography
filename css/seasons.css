@@ -1,28 +1,3 @@
-.seasonal-scene {
-  position: absolute;
-  inset: 0 0 0 43%;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent, #000 21%);
-}
-
-.seasonal-scene[data-season="winter"] {
-  background: radial-gradient(ellipse at 87% 1%, #e1eeff1a, transparent 65%);
-}
-
-.seasonal-scene[data-season="spring"] {
-  background: radial-gradient(ellipse at 85% 4%, #ffe1d922, transparent 65%);
-}
-
-.seasonal-scene[data-season="summer"] {
-  background: radial-gradient(ellipse at 91% -8%, #fff8df55, #ffdb951a 38%, transparent 72%);
-}
-
-.seasonal-scene[data-season="autumn"] {
-  background: radial-gradient(ellipse at 86% 0%, #ffc18120, transparent 68%);
-}
-
 .seasonal-particle {
   position: absolute;
   top: -4%;
@@ -58,15 +33,13 @@
 @keyframes seasonal-fall {
   0% { opacity: 0; transform: translate(0, 0) rotate(var(--angle)) }
   18% { opacity: var(--strength) }
-  43% { transform: translate(var(--sway), 23vh) rotate(calc(var(--angle) + 60deg)) }
+  43% { transform: translate(var(--sway), 42dvh) rotate(calc(var(--angle) + 60deg)) }
   70% { opacity: var(--strength) }
-  100% { opacity: 0; transform: translate(var(--end), 59vh) rotate(calc(var(--angle) + 210deg)) }
+  100% { opacity: 0; transform: translate(var(--end), 110dvh) rotate(calc(var(--angle) + 210deg)) }
 }
 
 .seasonal-toggle {
-  position: absolute;
-  top: 18px;
-  right: 0;
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -109,16 +82,198 @@
 }
 
 @media (max-width: 760px) {
-  .seasonal-scene {
-    inset: 0 0 auto;
-    height: var(--photo);
-    mask-image: linear-gradient(#000 75%, transparent);
-  }
-  .seasonal-particle:nth-child(n + 11) { display: none }
-  .seasonal-toggle { top: 12px }
+  .seasonal-particle:nth-child(n + 20) { display: none }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .seasonal-particle { display: none }
   .seasonal-toggle span::before { transition: none }
+}
+
+/* Keep the switch alongside navigation on every page. */
+.header-inner { gap: clamp(12px, 2vw, 36px) }
+.header-inner > .contact-link { position: static; margin-left: auto }
+@media (min-width: 921px) {
+  #navigation { gap: clamp(16px, 2.4vw, 48px); padding: 0 }
+  #navigation .contact-link { position: static }
+}
+@media (max-width: 920px) {
+  .header-inner > .menu { margin: 0 0 0 auto }
+  .seasonal-toggle { min-height: 40px }
+}
+
+:root[data-season="winter"] {
+  --bg: #0a1622; --paper: #eff8ff; --line: #40596c; --accent: #b7dff5;
+  --surface: #192e40; --secondary: #141d32; --glow: #5da8e452;
+  --sky: #8dbffc66; --rim: #6bc4ff;
+}
+:root[data-season="spring"] {
+  --bg: #191322; --paper: #fff3fa; --line: #624960; --accent: #ffc0d9;
+  --surface: #31213c; --secondary: #1d3129; --glow: #d583ae4d;
+  --sky: #ffc3da66; --rim: #eeb0d2;
+}
+:root[data-season="summer"] {
+  --bg: #242014; --paper: #fff6db; --line: #665835; --accent: #ffdd90;
+  --surface: #433216; --secondary: #35251a; --glow: #edae425c;
+  --sky: #ffe3a899; --rim: #fdc960;
+}
+:root[data-season="autumn"] {
+  --bg: #25170f; --paper: #fff1e0; --line: #6c4530; --accent: #ffba82;
+  --surface: #402414; --secondary: #372017; --glow: #d877394d;
+  --sky: #ffa56e7a; --rim: #d68d4d;
+}
+:root[data-season="halloween"] {
+  --bg: #170f22; --paper: #fff2eb; --line: #53346c; --accent: #ffad63;
+  --surface: #2b1641; --secondary: #29152a; --glow: #a968ec63;
+  --sky: #ae7ce989; --rim: #b986f5;
+}
+:root[data-season="christmas"] {
+  --bg: #10251c; --paper: #fff5e3; --line: #547560; --accent: #f7d998;
+  --surface: #1b3828; --secondary: #391c25; --glow: #c89b4452;
+  --sky: #ffe9ad7a; --rim: #c9a459;
+}
+
+[data-season] .site-header { border-color: var(--line) }
+[data-season] .site-header::after { background: var(--accent) }
+[data-season] .hero, [data-season] dialog, [data-season] .slide { background-color: var(--bg) }
+[data-season] .hero-art::after {
+  background:
+    radial-gradient(ellipse at 87% -12%, var(--sky), transparent 49%),
+    linear-gradient(90deg, var(--bg) 8%, color-mix(in srgb, var(--bg) 90%, transparent) 27%, color-mix(in srgb, var(--bg) 60%, transparent) 40%, transparent 68%),
+    linear-gradient(0deg, var(--bg), transparent 44%);
+}
+[data-season] .hero em, [data-season] .section em, [data-season] .legal em,
+[data-season] .eyebrow, [data-season] .filters [aria-pressed="true"] { color: var(--accent) }
+
+[data-season] .section, [data-season] footer {
+  border-top: 1px solid var(--line);
+  background: radial-gradient(ellipse at 103% 0%, var(--glow), transparent 55%),
+              linear-gradient(135deg, var(--surface), var(--bg) 70%);
+}
+[data-season] #services, [data-season] #contact {
+  background: radial-gradient(ellipse at 0% 3%, var(--glow), transparent 54%),
+              linear-gradient(135deg, var(--secondary), var(--bg) 75%);
+}
+[data-season] .section h2::after {
+  content: "";
+  display: block;
+  width: 62px;
+  height: 2px;
+  margin-top: 17px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+[data-season] .tile { box-shadow: inset 0 0 0 1px var(--line), 0 12px 35px #0005 }
+[data-season] .tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--accent);
+  opacity: .31;
+  pointer-events: none;
+}
+[data-season] input, [data-season] select, [data-season] textarea {
+  background-color: var(--bg);
+  border-color: var(--line);
+}
+[data-season] input:focus, [data-season] select:focus, [data-season] textarea:focus { border-color: var(--accent) }
+[data-season] body:has(.legal) {
+  background: radial-gradient(ellipse at 95% 0%, var(--glow), transparent 45%) fixed, var(--bg);
+}
+[data-season] .seasonal-toggle[aria-pressed="true"] span { background: var(--rim); border-color: var(--accent) }
+[data-season] .seasonal-toggle[aria-pressed="true"] span::before { background: var(--bg) }
+[data-season="halloween"] .seasonal-particle { background: #ffad62; box-shadow: 0 0 8px #ff7939 }
+[data-season="christmas"] .seasonal-particle:nth-child(4n) { background: #fff1cb; box-shadow: 0 0 4px #fff3dd }
+
+.seasonal-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, #000 4%, #0005 25%, #0004 65%, #000 96%);
+}
+
+/* Fine needles and warm lights across the masthead, even on quiet mode. */
+.seasonal-trim {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 32px;
+  pointer-events: none;
+}
+[data-season="christmas"] .seasonal-trim {
+  background:
+    radial-gradient(circle at 22px 12px, #fff5bb 1px, #ecc764 2.6px, #edb74866 4px, transparent 9px) 0 0 / 92px 28px repeat-x,
+    radial-gradient(circle at 66px 10px, #ffaaa0 1px, #c34442 2.5px, #c44a404d 5px, transparent 10px) 0 0 / 92px 28px repeat-x,
+    repeating-linear-gradient(31deg, transparent 0 4px, #457f50 5px 6px, transparent 8px 11px),
+    repeating-linear-gradient(-31deg, #214637 0 5px, #50875b 6px 7px, transparent 8px 11px),
+    #173628;
+  mask-image: radial-gradient(ellipse 52px 25px at 50% 0%, #000 82%, transparent 98%);
+  mask-size: 98px 100%;
+}
+[data-season="halloween"] .seasonal-trim {
+  height: 7px;
+  background: repeating-linear-gradient(115deg, #281734 0 14px, #693868 15px 25px, #e99745 26px 37px);
+  opacity: .84;
+}
+
+[data-season="christmas"] .hero::after,
+[data-season="halloween"] .hero::after,
+[data-season="christmas"] footer::before,
+[data-season="halloween"] footer::before {
+  content: "";
+  display: block;
+  position: absolute;
+  pointer-events: none;
+}
+[data-season="christmas"] footer, [data-season="halloween"] footer { position: relative; overflow: hidden }
+
+[data-season="christmas"] .hero::after, [data-season="christmas"] footer::before {
+  top: 0;
+  right: clamp(14px, 3.6vw, 55px);
+  width: clamp(120px, 16vw, 240px);
+  height: clamp(108px, 15vw, 214px);
+  opacity: .94;
+  background:
+    radial-gradient(circle at 71% 64%, #fff8cc, #d6a64d 5%, #956224 12%, transparent 12.5%),
+    radial-gradient(circle at 39% 45%, #f6a4a1, #9b302f 7%, #552125 14%, transparent 14.5%),
+    radial-gradient(circle at 11% 32%, #fff4bf, #b37b32 5%, #855928 8%, transparent 8.5%),
+    linear-gradient(#e9ca86, #9d7e46) 71% 0 / 1px 58% no-repeat,
+    linear-gradient(#e9ca86, #9d7e46) 39% 0 / 1px 39% no-repeat,
+    linear-gradient(#e9ca86, #9d7e46) 11% 0 / 1px 27% no-repeat;
+}
+[data-season="christmas"] #services,
+[data-season="christmas"] footer {
+  border-image: linear-gradient(90deg, #c45553, #e2ba76, #6ea17d, #e2ba76, #c45553) 1;
+}
+
+[data-season="halloween"] .hero::after, [data-season="halloween"] footer::before {
+  right: 0;
+  top: 4px;
+  width: clamp(90px, 16vw, 210px);
+  height: clamp(90px, 16vw, 210px);
+  background:
+    repeating-radial-gradient(circle at right top, transparent 0 17px, #e4c7ef88 18px 19px, transparent 20px 29px),
+    repeating-conic-gradient(from 180deg at right top, #dbc5e578 0deg 1.2deg, transparent 1.5deg 19deg);
+  mask-image: radial-gradient(circle at right top, #000 22%, transparent 70%);
+}
+[data-season="halloween"] #portfolio::after {
+  content: "";
+  display: block;
+  width: clamp(66px, 10vw, 116px);
+  height: clamp(66px, 10vw, 116px);
+  margin: 28px auto calc(-1 * var(--section) / 2);
+  background:
+    conic-gradient(from 148deg at 50% 49%, #411e29 0deg 64deg, transparent 64deg) 34% 50% / 28% 22% no-repeat,
+    conic-gradient(from 148deg at 50% 49%, #411e29 0deg 64deg, transparent 64deg) 66% 50% / 28% 22% no-repeat,
+    radial-gradient(ellipse at 50% 30%, #411e29 36%, transparent 40%) 50% 77% / 50% 27% no-repeat,
+    radial-gradient(ellipse, #ffc56c 0%, #e57624 55%, #a74819 69%, transparent 71%) 50% 85% / 97% 74% no-repeat,
+    linear-gradient(#b29979, #725731) 52% 8% / 8% 25% no-repeat;
+  filter: drop-shadow(0 0 28px #ff8a395c);
+}
+@media (max-width: 760px) {
+  [data-season] .hero-art::after {
+    background:
+      radial-gradient(ellipse at 94% -12%, var(--sky), transparent 55%),
+      linear-gradient(0deg, var(--bg), transparent 48%);
+  }
 }

@@ -2,19 +2,22 @@
 
 (() => {
   const scene = document.querySelector(".seasonal-scene");
+  const trim = document.querySelector(".seasonal-trim");
   const toggle = document.querySelector(".seasonal-toggle");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const monthInBucharest = new Intl.DateTimeFormat("en", {
-    timeZone: "Europe/Bucharest", month: "numeric"
+  const dateInBucharest = new Intl.DateTimeFormat("en", {
+    timeZone: "Europe/Bucharest", month: "numeric", day: "numeric"
   });
   const calendar = [
     "winter", "winter", "spring", "spring", "spring", "summer",
     "summer", "summer", "autumn", "autumn", "autumn", "winter"
   ];
   const particles = {
-    winter: { count: 18, size: [1.5, 4], duration: [13, 24], opacity: [.28, .64] },
-    spring: { count: 8, size: [4, 8], duration: [19, 30], opacity: [.23, .5] },
-    autumn: { count: 9, size: [5, 11], duration: [19, 30], opacity: [.28, .53] }
+    winter: { count: 26, size: [1.5, 4], duration: [13, 24], opacity: [.28, .64] },
+    spring: { count: 16, size: [4, 8], duration: [19, 30], opacity: [.23, .5] },
+    autumn: { count: 14, size: [7, 15], duration: [19, 32], opacity: [.4, .73] },
+    christmas: { count: 36, size: [2, 6], duration: [13, 27], opacity: [.34, .78] },
+    halloween: { count: 14, size: [2, 5], duration: [21, 33], opacity: [.22, .61] }
   };
   const preference = "mico-seasonal-effects";
   let enabled = true;
@@ -23,12 +26,23 @@
   try { enabled = localStorage.getItem(preference) !== "off"; }
   catch { /* The switch still works when storage is unavailable. */ }
 
+  function currentSeason() {
+    const parts = dateInBucharest.formatToParts(new Date());
+    const month = Number(parts.find(part => part.type === "month").value);
+    const day = Number(parts.find(part => part.type === "day").value);
+    if (month === 12 || (month === 1 && day <= 6)) return "christmas";
+    if ((month === 10 && day >= 20) || (month === 11 && day <= 2)) return "halloween";
+    return calendar[month - 1];
+  }
+
   function paint() {
-    const season = calendar[Number(monthInBucharest.format(new Date())) - 1];
+    const season = currentSeason();
     const animate = enabled && !reduceMotion.matches;
     const state = season + (animate ? "-moving" : "-still");
-    scene.dataset.season = season;
-    scene.hidden = !enabled;
+    if (enabled) document.documentElement.dataset.season = season;
+    else delete document.documentElement.dataset.season;
+    scene.hidden = !animate;
+    trim.hidden = !enabled || !["christmas", "halloween"].includes(season);
     toggle.setAttribute("aria-pressed", String(enabled));
 
     if (renderedSeason === state) return;
@@ -58,17 +72,15 @@
     scene.append(fragment);
   }
 
-  let inView = true;
+
   function syncMotion() {
-    scene.dataset.paused = String(document.hidden || !inView);
+    scene.dataset.paused = String(document.hidden);
   }
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      syncMotion();
-    });
-    observer.observe(document.querySelector(".hero"));
-  }
+  window.addEventListener("storage", event => {
+    if (event.key !== preference && event.key !== null) return;
+    enabled = event.newValue !== "off";
+    paint();
+  });
   document.addEventListener("visibilitychange", () => {
     syncMotion();
     if (!document.hidden) paint();

@@ -21,8 +21,8 @@
     timeZone: "Europe/Bucharest", month: "numeric", day: "numeric"
   });
   const calendar = [
-    "winter", "winter", "spring", "spring", "spring", "summer",
-    "summer", "summer", "autumn", "autumn", "autumn", "winter"
+    "winter", "winter", "spring", "spring", "spring", null,
+    null, null, "autumn", "autumn", "autumn", "winter"
   ];
   const particles = {
     winter: { count: 52, size: [1.8, 5], duration: [12, 23], opacity: [.36, .86] },
@@ -46,12 +46,13 @@
 
   function paint() {
     const season = currentSeason();
-    const animate = enabled && !reduceMotion.matches;
+    const animate = Boolean(season) && enabled && !reduceMotion.matches;
     const state = season + (animate ? "-moving" : "-still");
-    if (enabled) document.documentElement.dataset.season = season;
+    if (enabled && season) document.documentElement.dataset.season = season;
     else delete document.documentElement.dataset.season;
     scene.hidden = !animate;
-    trim.hidden = !enabled || !["christmas", "spring", "summer", "autumn"].includes(season);
+    trim.hidden = !enabled || !["christmas", "spring", "autumn"].includes(season);
+    toggle.hidden = !season;
     toggle.setAttribute("aria-pressed", String(enabled));
 
     if (renderedSeason === state) return;
@@ -105,6 +106,5 @@
 
   paint();
   syncMotion();
-  toggle.hidden = false;
   window.setInterval(paint, 60_000);
 })();

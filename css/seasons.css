@@ -108,16 +108,6 @@
   }
 }
 
-/* Seasonal light sits over the photograph. The site palette stays in site.css. */
-[data-season="summer"] .hero-art::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 38%;
-  z-index: 1;
-  background: radial-gradient(ellipse at 94% -12%, #fff1cf66, transparent 64%);
-  pointer-events: none;
-}
-
 /* Visible, evenly distributed winter snow; keep the central content readable. */
 :is([data-season="winter"], [data-season="christmas"]) .seasonal-scene {
   opacity: .93;
@@ -155,14 +145,14 @@
 
 [data-season="christmas"] .hero::after,
 [data-season="christmas"] footer::before,
-:is([data-season="spring"], [data-season="summer"], [data-season="autumn"]) .hero::after,
-:is([data-season="spring"], [data-season="summer"], [data-season="autumn"]) footer::before {
+:is([data-season="spring"], [data-season="autumn"]) .hero::after,
+:is([data-season="spring"], [data-season="autumn"]) footer::before {
   content: "";
   display: block;
   position: absolute;
   pointer-events: none;
 }
-:is([data-season="christmas"], [data-season="spring"], [data-season="summer"], [data-season="autumn"]) footer { position: relative; overflow: hidden }
+:is([data-season="christmas"], [data-season="spring"], [data-season="autumn"]) footer { position: relative; overflow: hidden }
 
 /* Fine engraved fir sprigs and hanging stars: an editorial corner detail. */
 [data-season="christmas"] .hero::after, [data-season="christmas"] footer::before {
@@ -185,18 +175,17 @@
   [data-season="christmas"] footer::before { width: 92px; opacity: .36 }
 }
 
-/* Each warm-weather season keeps the original B&W palette. The decoration
+/* Spring and autumn keep the original B&W palette. The decoration
    exists only in the hero/footer corners and a subtle masthead hairline. */
-:is([data-season="spring"], [data-season="summer"], [data-season="autumn"]) .seasonal-trim {
+:is([data-season="spring"], [data-season="autumn"]) .seasonal-trim {
   height: 1px;
   background: linear-gradient(90deg, transparent 5%, var(--season-trim) 50%, transparent 95%);
 }
 [data-season="spring"] .seasonal-trim { --season-trim: #e9c9c091 }
-[data-season="summer"] .seasonal-trim { --season-trim: #f0d7a09c }
 [data-season="autumn"] .seasonal-trim { --season-trim: #c99a6291 }
 
-:is([data-season="spring"], [data-season="summer"], [data-season="autumn"]) .hero::after,
-:is([data-season="spring"], [data-season="summer"], [data-season="autumn"]) footer::before {
+:is([data-season="spring"], [data-season="autumn"]) .hero::after,
+:is([data-season="spring"], [data-season="autumn"]) footer::before {
   top: 3px;
   right: clamp(6px, 1.8vw, 26px);
   width: clamp(170px, 21vw, 288px);
@@ -208,33 +197,27 @@
   transform-origin: right top;
 }
 [data-season="spring"] { --season-decoration: url("../assets/seasonal/spring-blossoms.svg") }
-[data-season="summer"] { --season-decoration: url("../assets/seasonal/summer-sun.svg") }
 [data-season="autumn"] { --season-decoration: url("../assets/seasonal/autumn-branch.svg") }
-:is([data-season="spring"], [data-season="summer"], [data-season="autumn"]) footer::before {
+:is([data-season="spring"], [data-season="autumn"]) footer::before {
   width: clamp(110px, 14vw, 185px);
   opacity: .52;
 }
-/* Slow, restrained movement; no floating shapes in spring or summer. */
+/* Slow, restrained movement; no floating shapes in spring. */
 @media (prefers-reduced-motion: no-preference) {
   [data-season="spring"] .hero::after { animation: blossom-sway 9s ease-in-out infinite }
-  [data-season="summer"] .hero::after { animation: summer-breathe 12s ease-in-out infinite }
   [data-season="autumn"] .hero::after { animation: blossom-sway 12s ease-in-out infinite }
 }
 @keyframes blossom-sway {
   0%, 100% { transform: rotate(0) }
   50% { transform: rotate(1.2deg) }
 }
-@keyframes summer-breathe {
-  0%, 100% { opacity: .86 }
-  50% { opacity: 1 }
-}
 @media (max-width: 760px) {
-  :is([data-season="spring"], [data-season="summer"], [data-season="autumn"]) .hero::after {
+  :is([data-season="spring"], [data-season="autumn"]) .hero::after {
     width: clamp(116px, 33vw, 153px);
     right: 3px;
     opacity: .86;
   }
-  :is([data-season="spring"], [data-season="summer"], [data-season="autumn"]) footer::before {
+  :is([data-season="spring"], [data-season="autumn"]) footer::before {
     width: 100px;
     opacity: .4;
   }

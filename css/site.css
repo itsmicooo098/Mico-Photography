@@ -172,7 +172,7 @@ p { color: var(--copy); line-height: 1.7; text-wrap: pretty }
   padding-block: clamp(58px, 5vw, 110px);
 }
 .hero-copy { position: relative }
-h1 { margin: 27px 0 25px -.043em; font-size: clamp(80px, 7.65vw, 145px); line-height: .98; font-weight: 440; letter-spacing: -.062em }
+h1 { margin: 27px 0 25px -.043em; font-size: clamp(64px, 6.35vw, 120px); line-height: 1.06; font-weight: 440; letter-spacing: -.062em }
 h1 em { font-size: 1.015em; margin-right: .04em; letter-spacing: -.055em }
 .hero p { max-width: 23em; font-size: clamp(16px, 1.25vw, 21px); color: #bebebc; line-height: 1.58; letter-spacing: -.012em }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 37px }
@@ -407,7 +407,7 @@ dialog[open] { animation: fade-in .25s }
     min-height: 50px;
   }
   .contact-link, .contact-link:is(:hover, [aria-current]) { position: static; border: 0; gap: 12px; padding: 0; background: none; color: white }
-  h1 { font-size: 8.6vw }
+  h1 { font-size: 7vw }
   .hero-inner { min-height: 525px }
   .hero p { max-width: 320px; color: #cececc }
   .hero-art img { width: max(56%, var(--width)) }
@@ -435,7 +435,7 @@ dialog[open] { animation: fade-in .25s }
   .hero-art img { width: 100%; mask-image: none; object-position: var(--mobile) }
   .hero-art::after { background: linear-gradient(0deg, #080808 0%, #080808bf 13%, transparent 38%) }
   .hero-copy { width: 100% }
-  h1 { font-size: clamp(53px, 16.65vw, 93px); margin-block: 21px 19px; line-height: 1 }
+  h1 { font-size: min(14vw, 85px); margin-block: 21px 19px }
   .hero p { max-width: 370px; font-size: 16px }
   .hero-actions { margin-top: 25px; gap: 12px }
   .hero-actions .button { font-size: 14px; min-height: 48px; gap: 14px; padding-inline: 16px }

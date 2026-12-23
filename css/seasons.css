@@ -102,85 +102,16 @@
   .seasonal-toggle { min-height: 40px }
 }
 
-:root[data-season="winter"] {
-  --bg: #0a1622; --paper: #eff8ff; --line: #40596c; --accent: #b7dff5;
-  --surface: #192e40; --secondary: #141d32; --glow: #5da8e452;
-  --sky: #8dbffc66; --rim: #6bc4ff;
-}
-:root[data-season="spring"] {
-  --bg: #191322; --paper: #fff3fa; --line: #624960; --accent: #ffc0d9;
-  --surface: #31213c; --secondary: #1d3129; --glow: #d583ae4d;
-  --sky: #ffc3da66; --rim: #eeb0d2;
-}
-:root[data-season="summer"] {
-  --bg: #242014; --paper: #fff6db; --line: #665835; --accent: #ffdd90;
-  --surface: #433216; --secondary: #35251a; --glow: #edae425c;
-  --sky: #ffe3a899; --rim: #fdc960;
-}
-:root[data-season="autumn"] {
-  --bg: #25170f; --paper: #fff1e0; --line: #6c4530; --accent: #ffba82;
-  --surface: #402414; --secondary: #372017; --glow: #d877394d;
-  --sky: #ffa56e7a; --rim: #d68d4d;
-}
-:root[data-season="halloween"] {
-  --bg: #170f22; --paper: #fff2eb; --line: #53346c; --accent: #ffad63;
-  --surface: #2b1641; --secondary: #29152a; --glow: #a968ec63;
-  --sky: #ae7ce989; --rim: #b986f5;
-}
-:root[data-season="christmas"] {
-  --bg: #10251c; --paper: #fff5e3; --line: #547560; --accent: #f7d998;
-  --surface: #1b3828; --secondary: #391c25; --glow: #c89b4452;
-  --sky: #ffe9ad7a; --rim: #c9a459;
-}
-
-[data-season] .site-header { border-color: var(--line) }
-[data-season] .site-header::after { background: var(--accent) }
-[data-season] .hero, [data-season] dialog, [data-season] .slide { background-color: var(--bg) }
-[data-season] .hero-art::after {
-  background:
-    radial-gradient(ellipse at 87% -12%, var(--sky), transparent 49%),
-    linear-gradient(90deg, var(--bg) 8%, color-mix(in srgb, var(--bg) 90%, transparent) 27%, color-mix(in srgb, var(--bg) 60%, transparent) 40%, transparent 68%),
-    linear-gradient(0deg, var(--bg), transparent 44%);
-}
-[data-season] .hero em, [data-season] .section em, [data-season] .legal em,
-[data-season] .eyebrow, [data-season] .filters [aria-pressed="true"] { color: var(--accent) }
-
-[data-season] .section, [data-season] footer {
-  border-top: 1px solid var(--line);
-  background: radial-gradient(ellipse at 103% 0%, var(--glow), transparent 55%),
-              linear-gradient(135deg, var(--surface), var(--bg) 70%);
-}
-[data-season] #services, [data-season] #contact {
-  background: radial-gradient(ellipse at 0% 3%, var(--glow), transparent 54%),
-              linear-gradient(135deg, var(--secondary), var(--bg) 75%);
-}
-[data-season] .section h2::after {
-  content: "";
-  display: block;
-  width: 62px;
-  height: 2px;
-  margin-top: 17px;
-  background: linear-gradient(90deg, var(--accent), transparent);
-}
-[data-season] .tile { box-shadow: inset 0 0 0 1px var(--line), 0 12px 35px #0005 }
-[data-season] .tile::after {
+/* Seasonal light sits over the photograph. The site palette stays in site.css. */
+[data-season="summer"] .hero-art::before {
   content: "";
   position: absolute;
-  inset: 0;
-  border: 1px solid var(--accent);
-  opacity: .31;
+  inset: 0 0 0 38%;
+  z-index: 1;
+  background: radial-gradient(ellipse at 94% -12%, #ffffef4d, transparent 62%);
   pointer-events: none;
 }
-[data-season] input, [data-season] select, [data-season] textarea {
-  background-color: var(--bg);
-  border-color: var(--line);
-}
-[data-season] input:focus, [data-season] select:focus, [data-season] textarea:focus { border-color: var(--accent) }
-[data-season] body:has(.legal) {
-  background: radial-gradient(ellipse at 95% 0%, var(--glow), transparent 45%) fixed, var(--bg);
-}
-[data-season] .seasonal-toggle[aria-pressed="true"] span { background: var(--rim); border-color: var(--accent) }
-[data-season] .seasonal-toggle[aria-pressed="true"] span::before { background: var(--bg) }
+
 [data-season="halloween"] .seasonal-particle { background: #ffad62; box-shadow: 0 0 8px #ff7939 }
 [data-season="christmas"] .seasonal-particle:nth-child(4n) { background: #fff1cb; box-shadow: 0 0 4px #fff3dd }
 
@@ -241,11 +172,6 @@
     linear-gradient(#e9ca86, #9d7e46) 39% 0 / 1px 39% no-repeat,
     linear-gradient(#e9ca86, #9d7e46) 11% 0 / 1px 27% no-repeat;
 }
-[data-season="christmas"] #services,
-[data-season="christmas"] footer {
-  border-image: linear-gradient(90deg, #c45553, #e2ba76, #6ea17d, #e2ba76, #c45553) 1;
-}
-
 [data-season="halloween"] .hero::after, [data-season="halloween"] footer::before {
   right: 0;
   top: 4px;
@@ -269,11 +195,4 @@
     radial-gradient(ellipse, #ffc56c 0%, #e57624 55%, #a74819 69%, transparent 71%) 50% 85% / 97% 74% no-repeat,
     linear-gradient(#b29979, #725731) 52% 8% / 8% 25% no-repeat;
   filter: drop-shadow(0 0 28px #ff8a395c);
-}
-@media (max-width: 760px) {
-  [data-season] .hero-art::after {
-    background:
-      radial-gradient(ellipse at 94% -12%, var(--sky), transparent 55%),
-      linear-gradient(0deg, var(--bg), transparent 48%);
-  }
 }

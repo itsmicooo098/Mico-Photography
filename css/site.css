@@ -38,6 +38,7 @@
   --edge: clamp(24px, 6.25vw, 128px);
   --header: clamp(78px, 6vw, 94px);
   --section: clamp(78px, 7.2vw, 128px);
+  --ease-out: cubic-bezier(.2,.72,.24,1);
 }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
@@ -144,6 +145,7 @@ p { color: var(--copy); line-height: 1.7; text-wrap: pretty }
 .hero { position: relative; isolation: isolate; background: #080808; overflow: hidden }
 .hero-art, .hero-art::after { position: absolute; inset: 0 }
 .hero-art { z-index: -1; overflow: hidden }
+.slide { position: absolute; inset: 0; overflow: hidden; background: #080808 }
 .hero-art img {
   position: absolute;
   right: 0;
@@ -161,9 +163,7 @@ p { color: var(--copy); line-height: 1.7; text-wrap: pretty }
               linear-gradient(0deg, #0009, transparent 26%);
 }
 .enter { animation: fade-in .55s both }
-.leave { animation: fade-out .55s both }
 @keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
-@keyframes fade-out { to { opacity: 0 } }
 .hero-inner {
   position: relative;
   display: flex;
@@ -172,14 +172,18 @@ p { color: var(--copy); line-height: 1.7; text-wrap: pretty }
   padding-block: clamp(58px, 5vw, 110px);
 }
 .hero-copy { position: relative }
+.hero h1 > :is(span,em) { display: inline-block }
 h1 { margin: 27px 0 25px -.043em; font-size: clamp(80px, 8.15vw, 154px); line-height: .99; font-weight: 440; letter-spacing: -.062em }
 h1 em { font-size: 1.015em; margin-right: .04em; letter-spacing: -.055em }
 .hero p { max-width: 23em; font-size: clamp(16px, 1.25vw, 21px); color: #bebebc; line-height: 1.58; letter-spacing: -.012em }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 37px }
 .slider-controls { position: absolute; right: 0; bottom: 34px; display: flex; align-items: center; gap: 11px; color: white }
 .counter { display: flex; align-items: center; gap: 14px; margin-right: 17px; font-size: 13px; font-weight: 500; letter-spacing: .06em; font-variant-numeric: tabular-nums }
-.track { width: 81px; height: 1px; background: #ffffff57 }
-.track::before { content: ""; display: block; height: 1px; background: #fff; transform-origin: left; transform: scaleX(var(--progress)); transition: transform .4s }
+.track { width: 86px; height: 2px; background: #ffffff45 }
+.track span { display: block; height: 100%; background: #fff; transform-origin: left }
+.playback { display: grid; place-items: center; width: 40px; height: 40px; margin-right: -6px }
+.playback svg { width: 16px; height: 16px; fill: currentColor; filter: drop-shadow(0 1px 4px #0006) }
+.playback.playing .play, .playback:not(.playing) .pause { display: none }
 #slide-count { color: #e2e2e2 }
 
 /* Portfolio */
@@ -199,7 +203,6 @@ h1 em { font-size: 1.015em; margin-right: .04em; letter-spacing: -.055em }
   isolation: isolate;
   width: 100%;
   background: #191919;
-  animation: fade-in .35s;
   cursor: zoom-in;
 }
 .gallery[data-filter="All"] .tile { grid-column: span 3; aspect-ratio: .73 }
@@ -217,7 +220,7 @@ h1 em { font-size: 1.015em; margin-right: .04em; letter-spacing: -.055em }
   justify-self: center;
   width: min(100%, 49vh, 540px);
 }
-.tile img { position: absolute; inset: 0; transition: transform .8s cubic-bezier(.15,.55,.35,1) }
+.tile img { position: absolute; inset: 0; transition: transform .9s var(--ease-out) }
 .tile-expand {
   position: absolute;
   right: clamp(12px, 1.4vw, 22px);
@@ -230,8 +233,10 @@ h1 em { font-size: 1.015em; margin-right: .04em; letter-spacing: -.055em }
   transform: translateY(6px);
   transition: opacity .3s, transform .3s;
 }
-.tile:is(:hover,:focus-visible) img { transform: scale(1.038) }
-.tile:is(:hover,:focus-visible) .tile-expand { transform: none; opacity: 1 }
+.tile:focus-visible .tile-expand { transform: none; opacity: 1 }
+@media (hover: hover) {
+  .tile:hover .tile-expand { transform: none; opacity: 1 }
+}
 
 /* Services */
 .service-columns, .about-grid, .contact-grid {
@@ -260,7 +265,7 @@ details ul { margin: 0; padding: 0 0 23px 20px; color: var(--copy); line-height:
 
 /* About and contact */
 .about-grid { align-items: center }
-.about-image { height: clamp(400px, 33vw, 630px); background: #101010 }
+.about-image { height: clamp(400px, 33vw, 630px); overflow: clip; background: #101010 }
 .about-copy { max-width: 490px }
 .about-copy h2, .contact-grid h2 { font-size: clamp(56px, 5.45vw, 100px); margin-bottom: 32px }
 .about-copy p + p { margin-top: 16px }
@@ -324,6 +329,7 @@ dialog[open] { animation: fade-in .25s }
   background: #070707;
   overflow: hidden;
 }
+.lightbox::backdrop { background: transparent }
 .lightbox[open] { display: grid; align-items: center; grid-template-rows: 80px 1fr 80px; padding-inline: 32px }
 .preview-header { display: flex; justify-content: space-between; align-items: center }
 #preview-count { font-variant-numeric: tabular-nums; letter-spacing: .12em; font-size: 13px }
@@ -472,7 +478,7 @@ dialog[open] { animation: fade-in .25s }
   .hero p { max-width: 370px; font-size: 16px }
   .hero-actions { margin-top: 25px; gap: 12px }
   .hero-actions .button { font-size: 14px; min-height: 48px; gap: 14px; padding-inline: 16px }
-  .slider-controls { top: calc(var(--photo) - 39px); bottom: auto; gap: 9px }
+  .slider-controls { top: calc(var(--photo) - 68px); bottom: auto; gap: 9px }
   .slider-controls .round { width: 40px; height: 40px }
   .slider-controls .round .icon { width: 18px }
   .counter { gap: 8px; margin-right: 6px; font-size: 11px }
@@ -519,7 +525,8 @@ dialog[open] { animation: fade-in .25s }
 @media (max-width: 475px) {
   .hero-actions { display: grid; grid-template-columns: 1fr 1.09fr; gap: 10px }
   .hero-actions .button { font-size: clamp(12px, 3.28vw, 14px); gap: 8px; padding-inline: 6px; letter-spacing: -.01em }
-  .counter { display: none }
+  .slider-controls { gap: 7px }
+  .counter { gap: 7px; margin-right: 5px }
   .service-name small { display: block; margin: 3px 0 0 }
   .submit-row { flex-direction: column; align-items: flex-start; gap: 12px }
   .submit-row .button { width: 100% }
@@ -533,6 +540,90 @@ dialog[open] { animation: fade-in .25s }
   dd { text-align: left }
   .service-list a { gap: 7px }
   .service-name { font-size: 14px }
+}
+/* The landing sequence ends at the ordinary, fully visible layout. */
+@keyframes reveal-signature { from, to { mask: url(#signature-reveal) } }
+@keyframes pen-stroke { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes lift-in {
+  from { opacity: 0; transform: translateY(16px) }
+}
+@keyframes headline-in {
+  from { opacity: .04; transform: translateY(.32em); clip-path: inset(0 -10% 55% -10%) }
+  to { opacity: 1; transform: none; clip-path: inset(-15% -10% -15% -10%) }
+}
+@keyframes draw-line { from { transform: scaleX(0) } }
+@keyframes first-exposure {
+  from { opacity: .6; transform: scale(1.065) }
+  to { opacity: 1; transform: none }
+}
+@keyframes depth {
+  from { transform: translateY(-4%) scale(1.09) }
+  to { transform: translateY(4%) scale(1.09) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand .signature { animation: reveal-signature 1.45s }
+  #signature-reveal path { stroke-dasharray: 1; animation: pen-stroke .58s ease-in-out backwards }
+  #signature-reveal path:nth-of-type(2) { animation-duration: .15s; animation-delay: .52s }
+  #signature-reveal path:nth-of-type(3) { animation-duration: .17s; animation-delay: .65s }
+  #signature-reveal path:nth-of-type(4) { animation-duration: .22s; animation-delay: .79s }
+  #signature-reveal path:nth-of-type(5) { animation-duration: .12s; animation-delay: .97s }
+  #signature-reveal > g > path { animation-duration: .45s; animation-delay: .83s }
+  .hero-art { animation: first-exposure 1.65s var(--ease-out) backwards }
+  .hero-copy .eyebrow { animation: lift-in .65s var(--ease-out) backwards }
+  .hero-copy .eyebrow::before { transform-origin: left; animation: draw-line .9s var(--ease-out) .05s backwards }
+  .hero h1 span, .hero h1 em { animation: headline-in .88s var(--ease-out) .07s backwards }
+  .hero h1 em { animation-delay: .18s }
+  .hero p, .hero-actions, .slider-controls { animation: lift-in .74s var(--ease-out) .28s backwards }
+  .hero-actions { animation-delay: .36s }
+  .slider-controls { animation-delay: .43s }
+  .open #navigation a { animation: lift-in .44s var(--ease-out) backwards }
+  .open #navigation a:nth-child(2) { animation-delay: .04s }
+  .open #navigation a:nth-child(3) { animation-delay: .08s }
+  .open #navigation a:nth-child(4) { animation-delay: .12s }
+  .open #navigation a:nth-child(5) { animation-delay: .16s }
+  .menu span, .playback svg, .service-name { transition: transform .42s var(--ease-out) }
+  .button, .round { transition: background-color .25s, color .25s, border-color .25s, scale .2s var(--ease-out) }
+  .button:active, .round:active { scale: .96 }
+  details[open] ul, .draft[open] { animation: lift-in .36s var(--ease-out) }
+  .service-list li { position: relative }
+  .service-list li::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: #d3d3d1;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .5s var(--ease-out);
+  }
+  .service-list li:is(:hover, :focus-within)::after { transform-origin: left; transform: scaleX(1) }
+  .service-list a:hover .service-name { text-decoration: none; transform: translateX(7px) }
+  .round .icon, .top-link .icon { transition: transform .4s var(--ease-out) }
+  .round.next:hover .icon { transform: translateX(3px) }
+  .round.previous:hover .icon { transform: rotate(180deg) translateX(3px) }
+  .round.dismiss:hover .icon { transform: rotate(90deg) }
+  .top-link:hover .icon { transform: translateY(-3px) rotate(-90deg) }
+  .playback:hover svg { transform: scale(1.2) }
+  .tile:focus-visible img { transform: scale(1.04) }
+  @supports (animation-timeline: view()) {
+    .about-image { view-timeline-name: --about }
+    .about-image img { animation: depth linear both; animation-timeline: --about }
+    .site-header::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: #fffc;
+      transform-origin: left;
+      animation: draw-line linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .tile:hover img { transform: translate(var(--pan-x,0%), var(--pan-y,0%)) scale(1.075) }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }

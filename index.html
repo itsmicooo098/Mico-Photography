@@ -12,14 +12,27 @@
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=2">
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/playfair-display-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=9">
+  <link rel="stylesheet" href="css/site.css?v=10">
   <script defer src="js/content.js?v=8"></script>
   <script defer src="js/contact.js?v=6"></script>
-  <script defer src="js/site.js?v=7"></script>
+  <script defer src="js/site.js?v=8"></script>
   <script defer src="js/booking.js?v=6"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- A temporary pen stroke reveals the original 76 × 44 wordmark. -->
+    <mask id="signature-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="76" height="44">
+      <g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="scale(.0424581) translate(-110 -70)" stroke-width="92">
+          <path pathLength="1" d="M451 102Q375 289 156 815Q481 245 632 170C729 120 518 553 505 672Q960 18 928 222Q793 629 792 816"/>
+          <path pathLength="1" d="M1056 457Q814 921 1226 505"/>
+          <path pathLength="1" d="M1378 504C1437 290 1122 594 1180 712Q1244 782 1518 521"/>
+          <path pathLength="1" d="M1654 443C1588 344 1366 727 1480 724C1597 725 1776 401 1627 441C1475 494 1665 666 1873 535"/>
+          <path pathLength="1" d="M1090 370L1122 331"/>
+        </g>
+        <path pathLength="1" stroke-width="7" d="M0 41H76"/>
+      </g>
+    </mask>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
     <symbol id="diagonal" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
@@ -28,7 +41,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#home" aria-label="Mico Photography home"><img src="assets/mico-photography.svg?v=3" width="76" height="44" alt="Mico Photography"></a>
+      <a class="brand" href="#home" aria-label="Mico Photography home"><img class="signature" src="assets/mico-photography.svg?v=3" width="76" height="44" alt="Mico Photography"></a>
       <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu">
         <span></span><span></span>
       </button>
@@ -48,7 +61,7 @@
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <div class="eyebrow" data-contact="location">Bucharest, Romania</div>
-          <h1>The world,<br> <em>as I see it.</em></h1>
+          <h1><span>The world,</span><br> <em>as I see it.</em></h1>
           <p>Portrait and automotive photography with a focus on light, character and detail.</p>
           <div class="hero-actions">
             <a class="button" href="#portfolio">Explore Portfolio <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -57,8 +70,14 @@
         </div>
         <div class="slider-controls">
           <span class="sr-only" aria-live="polite" id="slide-notice"></span>
+          <button type="button" class="playback" aria-label="Play slideshow" hidden>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path class="play" d="M4 2.5 13 8l-9 5.5Z"/>
+              <path class="pause" d="M4 2.5h2.5v11H4zm5.5 0H12v11H9.5z"/>
+            </svg>
+          </button>
           <div class="counter" aria-hidden="true">
-            <span id="current-slide"></span><span class="track"></span><span id="slide-count"></span>
+            <span id="current-slide"></span><span class="track"><span></span></span><span id="slide-count"></span>
           </div>
           <button type="button" class="round previous" aria-label="Previous featured photo">
             <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>

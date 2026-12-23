@@ -30,24 +30,30 @@ const site = {
   // a base name for a pair of optimized WebPs (name.webp and name-800.webp).
   // Set the optional position to control the crop in the grid.
   photos: [
+    { file: "sunlit-blazer", category: "Portraits", position: "50% 44%",
+      alt: "A woman with long auburn hair in a black blazer stands beside a sunlit stone column" },
+    { file: "christmas-stage", category: "All", position: "38% 55%",
+      alt: "Santa waves to the audience as children perform on a stage framed by red curtains" },
+    { file: "stone-profile", category: "Portraits", position: "53% 42%",
+      alt: "A young man in black looks to the right with his hands behind his neck against a pale stone facade" },
     { file: "red-porsche", category: "Automotive", position: "50% 49%",
       alt: "Showroom lights reflected in the red bodywork above the rear wheel of a Porsche" },
-    { file: "bmw-profile", category: "Automotive", position: "50% 74%",
-      alt: "A burgundy BMW SUV parked at an angle in front of modern office buildings" },
     { file: "river-dog", category: "Portraits", position: "50% 73%",
       alt: "A white dog with ears lifted wades toward the camera in a sunlit river" },
-    { file: "forest-trail", category: "Automotive", position: "50% 62%",
-      alt: "A Mitsubishi climbing through a muddy rut on a forest trail covered in fallen leaves" },
-    { file: "woodland-pajero", category: "Automotive", position: "50% 83%",
-      alt: "Low rear view of a green Mitsubishi Pajero climbing a leaf-covered slope through the trees" },
-    { file: "burgundy", category: "Automotive", position: "43% 66%",
-      alt: "Bright white running lights and reflections on the burgundy hood of a BMW" },
+    { file: "bmw-profile", category: "Automotive", position: "50% 74%",
+      alt: "A burgundy BMW SUV parked at an angle in front of modern office buildings" },
     { file: "bucharest-drift", category: "Automotive", position: "50% 7%",
       alt: "A red BMW trails tire smoke beneath the tower of the House of the Free Press in Bucharest" },
     { file: "long-shadows", category: "Automotive", position: "50% 81%",
       alt: "Sunlight filters through bare branches above a dark pickup truck in the woods" },
     { file: "patrol", category: "Automotive", position: "50% 76%",
-      alt: "A Romanian police car on a tree-lined avenue with an officer standing by the open door" }
+      alt: "A Romanian police car on a tree-lined avenue with an officer standing by the open door" },
+    { file: "forest-trail", category: "Automotive", position: "50% 62%",
+      alt: "A Mitsubishi climbing through a muddy rut on a forest trail covered in fallen leaves" },
+    { file: "woodland-pajero", category: "Automotive", position: "50% 83%",
+      alt: "Low rear view of a green Mitsubishi Pajero climbing a leaf-covered slope through the trees" },
+    { file: "burgundy", category: "Automotive", position: "43% 66%",
+      alt: "Bright white running lights and reflections on the burgundy hood of a BMW" }
   ],
 
   // Slideshow only. The first entry is the cover. Frame width controls the desktop layout.

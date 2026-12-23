@@ -172,7 +172,7 @@ p { color: var(--copy); line-height: 1.7; text-wrap: pretty }
   padding-block: clamp(58px, 5vw, 110px);
 }
 .hero-copy { position: relative }
-h1 { margin: 27px 0 25px -.043em; font-size: clamp(64px, 6.35vw, 120px); line-height: 1.06; font-weight: 440; letter-spacing: -.062em }
+h1 { margin: 27px 0 25px -.043em; font-size: clamp(80px, 8.15vw, 154px); line-height: .99; font-weight: 440; letter-spacing: -.062em }
 h1 em { font-size: 1.015em; margin-right: .04em; letter-spacing: -.055em }
 .hero p { max-width: 23em; font-size: clamp(16px, 1.25vw, 21px); color: #bebebc; line-height: 1.58; letter-spacing: -.012em }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 37px }
@@ -353,13 +353,46 @@ dialog[open] { animation: fade-in .25s }
 .draft p { font-size: 15px; margin-top: 16px; overflow-wrap: anywhere }
 .draft textarea { margin-block: 24px; font-size: 15px }
 
-/* Legal drafts */
-.legal { max-width: min(770px, 100% - var(--edge) * 2); margin: 0 auto; padding: var(--section) 0 }
-.legal h1 { margin: 26px 0 30px; font-size: clamp(48px, 6vw, 86px); letter-spacing: -.055em; line-height: 1.05 }
-.legal h2 { font-size: 28px; margin: 44px 0 14px; letter-spacing: -.04em }
-.legal p { margin-bottom: 1em; overflow-wrap: anywhere }
-.legal p a { color: white; text-decoration: underline; text-underline-offset: 3px }
-.legal .text-link { margin-top: 32px }
+/* Terms and privacy */
+#inquiry .inquiry-links { font-size: 13px; margin-top: 16px }
+.inquiry-links a { color: #ddd; text-decoration: underline; text-underline-offset: 3px }
+.legal { width: min(1100px, 100% - 2 * var(--edge)); margin-inline: auto; padding-block: clamp(46px,6vw,100px) }
+.legal h1 { margin: 22px 0; font-size: clamp(42px, 6.7vw, 88px); letter-spacing: -.055em; line-height: 1.08; text-wrap: balance }
+.legal .intro { max-width: 64ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: #cececb }
+.legal-layout { display: grid; grid-template-columns: minmax(210px, 1fr) minmax(0, 2.45fr); gap: clamp(36px,6vw,100px); margin-block: clamp(34px, 4vw, 64px); padding-top: 36px; border-top: 1px solid var(--line) }
+.legal nav { align-self: start }
+.legal nav h2 { font-size: 18px; letter-spacing: -.02em }
+.legal ol { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: item }
+.legal ol a { display: flex; padding-block: 8px; gap: 12px; color: var(--copy); font-size: 15px; line-height: 1.4 }
+.legal ol a::before { content: counter(item, decimal-leading-zero); counter-increment: item; color: var(--muted); font-size: 12px; line-height: 1.75; font-variant-numeric: tabular-nums }
+.legal ol a:is(:hover, :focus-visible) { color: white; text-decoration: underline; text-underline-offset: 4px }
+.legal section { scroll-margin-top: 28px; overflow-wrap: anywhere }
+.legal section + section { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 36px }
+.legal section h2 { font-size: clamp(25px, 2.3vw, 32px); line-height: 1.18; letter-spacing: -.04em; text-wrap: balance }
+.legal section p, .legal ul { margin: 15px 0 0; color: #c4c4c1; line-height: 1.7 }
+.legal ul { padding-left: 1.2em }
+.legal ul li + li { margin-top: 10px }
+.legal strong { font-weight: 580; color: var(--paper) }
+.legal .intro a, .legal section a { color: var(--paper); text-decoration: underline; text-underline-offset: 3px }
+.legal-links { display: flex; align-items: baseline; flex-wrap: wrap; gap: 18px 30px; padding-top: 26px; border-top: 1px solid var(--line); font-size: 15px }
+.legal-links a:last-child { margin-left: auto }
+.legal-links a:hover { color: #ccc }
+@media (min-width: 861px) and (min-height: 650px) {
+  .legal nav { position: sticky; top: calc(var(--header) + 32px) }
+}
+@media (max-width: 860px) {
+  .legal-layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 24px }
+  .legal nav { padding-bottom: 20px; margin-bottom: 28px; border-bottom: 1px solid var(--line) }
+  .legal ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; margin-top: 10px }
+  .legal ol a { font-size: 14px; gap: 7px }
+}
+@media (max-width: 480px) {
+  .legal .eyebrow { letter-spacing: .13em; gap: 10px }
+  .legal .eyebrow::before { width: 20px }
+  .legal ol a::before { display: none }
+  .legal-links { justify-content: space-between }
+  .legal-links a:last-child { margin-left: 0 }
+}
 
 /* Smaller screens */
 @media (min-width: 1900px) {
@@ -407,7 +440,7 @@ dialog[open] { animation: fade-in .25s }
     min-height: 50px;
   }
   .contact-link, .contact-link:is(:hover, [aria-current]) { position: static; border: 0; gap: 12px; padding: 0; background: none; color: white }
-  h1 { font-size: 7vw }
+  h1 { font-size: 9vw }
   .hero-inner { min-height: 525px }
   .hero p { max-width: 320px; color: #cececc }
   .hero-art img { width: max(56%, var(--width)) }
@@ -435,7 +468,7 @@ dialog[open] { animation: fade-in .25s }
   .hero-art img { width: 100%; mask-image: none; object-position: var(--mobile) }
   .hero-art::after { background: linear-gradient(0deg, #080808 0%, #080808bf 13%, transparent 38%) }
   .hero-copy { width: 100% }
-  h1 { font-size: min(14vw, 85px); margin-block: 21px 19px }
+  h1 { font-size: min(18.25vw, 102px); margin-block: 21px 19px }
   .hero p { max-width: 370px; font-size: 16px }
   .hero-actions { margin-top: 25px; gap: 12px }
   .hero-actions .button { font-size: 14px; min-height: 48px; gap: 14px; padding-inline: 16px }

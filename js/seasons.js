@@ -25,10 +25,10 @@
     "summer", "summer", "autumn", "autumn", "autumn", "winter"
   ];
   const particles = {
-    winter: { count: 26, size: [1.5, 4], duration: [13, 24], opacity: [.28, .64] },
+    winter: { count: 52, size: [1.8, 5], duration: [12, 23], opacity: [.36, .86] },
     spring: { count: 16, size: [4, 8], duration: [19, 30], opacity: [.23, .5] },
     autumn: { count: 14, size: [7, 15], duration: [19, 32], opacity: [.4, .73] },
-    christmas: { count: 36, size: [2, 6], duration: [13, 27], opacity: [.34, .78] },
+    christmas: { count: 60, size: [2, 5.7], duration: [12, 25], opacity: [.4, .9] },
     halloween: { count: 14, size: [2, 5], duration: [21, 33], opacity: [.22, .61] }
   };
   const preference = "mico-seasonal-effects";

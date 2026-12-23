@@ -10,20 +10,21 @@
   animation: seasonal-fall var(--duration) linear var(--delay) infinite;
 }
 
-[data-season="spring"] .seasonal-particle {
-  width: calc(var(--size) * .68);
-  border-radius: 68% 32% 67% 33%;
-  background: #f2c9c4;
-}
-
+/* Two organic leaf silhouettes, with fine veins and softly coloured edges. */
 [data-season="autumn"] .seasonal-particle {
-  width: calc(var(--size) * .65);
-  border-radius: 82% 0 82% 0;
-  background: linear-gradient(120deg, #ddae62, #a9552a);
+  border-radius: 0;
+  background: url("../assets/seasonal/autumn-leaf.svg") center / contain no-repeat;
 }
-
 [data-season="autumn"] .seasonal-particle:nth-child(even) {
-  background: linear-gradient(135deg, #f1c766, #ac742e);
+  background-image: url("../assets/seasonal/maple-leaf.svg");
+}
+[data-season="autumn"] .seasonal-scene {
+  opacity: .9;
+  mask-image: linear-gradient(90deg, #000 4%, #0009 28%, #0008 65%, #000 96%);
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  [data-season="autumn"] .seasonal-particle { display: block }
+  [data-season="autumn"] .seasonal-particle:nth-child(3n) { display: none }
 }
 
 .seasonal-scene[data-paused="true"] .seasonal-particle {
@@ -113,11 +114,10 @@
   position: absolute;
   inset: 0 0 0 38%;
   z-index: 1;
-  background: radial-gradient(ellipse at 94% -12%, #ffffef4d, transparent 62%);
+  background: radial-gradient(ellipse at 94% -12%, #fff1cf66, transparent 64%);
   pointer-events: none;
 }
 
-[data-season="halloween"] .seasonal-particle { background: #ffad62; box-shadow: 0 0 8px #ff7939 }
 /* Visible, evenly distributed winter snow; keep the central content readable. */
 :is([data-season="winter"], [data-season="christmas"]) .seasonal-scene {
   opacity: .93;
@@ -152,22 +152,17 @@
   height: 1px;
   background: linear-gradient(90deg, transparent 4%, #b8ac914d 28%, #e1d6b8a0 50%, #b8ac914d 72%, transparent 96%);
 }
-[data-season="halloween"] .seasonal-trim {
-  height: 7px;
-  background: repeating-linear-gradient(115deg, #281734 0 14px, #693868 15px 25px, #e99745 26px 37px);
-  opacity: .84;
-}
 
 [data-season="christmas"] .hero::after,
-[data-season="halloween"] .hero::after,
 [data-season="christmas"] footer::before,
-[data-season="halloween"] footer::before {
+:is([data-season="spring"], [data-season="summer"], [data-season="autumn"]) .hero::after,
+:is([data-season="spring"], [data-season="summer"], [data-season="autumn"]) footer::before {
   content: "";
   display: block;
   position: absolute;
   pointer-events: none;
 }
-[data-season="christmas"] footer, [data-season="halloween"] footer { position: relative; overflow: hidden }
+:is([data-season="christmas"], [data-season="spring"], [data-season="summer"], [data-season="autumn"]) footer { position: relative; overflow: hidden }
 
 /* Fine engraved fir sprigs and hanging stars: an editorial corner detail. */
 [data-season="christmas"] .hero::after, [data-season="christmas"] footer::before {
@@ -189,27 +184,58 @@
   }
   [data-season="christmas"] footer::before { width: 92px; opacity: .36 }
 }
-[data-season="halloween"] .hero::after, [data-season="halloween"] footer::before {
-  right: 0;
-  top: 4px;
-  width: clamp(90px, 16vw, 210px);
-  height: clamp(90px, 16vw, 210px);
-  background:
-    repeating-radial-gradient(circle at right top, transparent 0 17px, #e4c7ef88 18px 19px, transparent 20px 29px),
-    repeating-conic-gradient(from 180deg at right top, #dbc5e578 0deg 1.2deg, transparent 1.5deg 19deg);
-  mask-image: radial-gradient(circle at right top, #000 22%, transparent 70%);
+
+/* Each warm-weather season keeps the original B&W palette. The decoration
+   exists only in the hero/footer corners and a subtle masthead hairline. */
+:is([data-season="spring"], [data-season="summer"], [data-season="autumn"]) .seasonal-trim {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 5%, var(--season-trim) 50%, transparent 95%);
 }
-[data-season="halloween"] #portfolio::after {
-  content: "";
-  display: block;
-  width: clamp(66px, 10vw, 116px);
-  height: clamp(66px, 10vw, 116px);
-  margin: 28px auto calc(-1 * var(--section) / 2);
-  background:
-    conic-gradient(from 148deg at 50% 49%, #411e29 0deg 64deg, transparent 64deg) 34% 50% / 28% 22% no-repeat,
-    conic-gradient(from 148deg at 50% 49%, #411e29 0deg 64deg, transparent 64deg) 66% 50% / 28% 22% no-repeat,
-    radial-gradient(ellipse at 50% 30%, #411e29 36%, transparent 40%) 50% 77% / 50% 27% no-repeat,
-    radial-gradient(ellipse, #ffc56c 0%, #e57624 55%, #a74819 69%, transparent 71%) 50% 85% / 97% 74% no-repeat,
-    linear-gradient(#b29979, #725731) 52% 8% / 8% 25% no-repeat;
-  filter: drop-shadow(0 0 28px #ff8a395c);
+[data-season="spring"] .seasonal-trim { --season-trim: #e9c9c091 }
+[data-season="summer"] .seasonal-trim { --season-trim: #f0d7a09c }
+[data-season="autumn"] .seasonal-trim { --season-trim: #c99a6291 }
+
+:is([data-season="spring"], [data-season="summer"], [data-season="autumn"]) .hero::after,
+:is([data-season="spring"], [data-season="summer"], [data-season="autumn"]) footer::before {
+  top: 3px;
+  right: clamp(6px, 1.8vw, 26px);
+  width: clamp(170px, 21vw, 288px);
+  aspect-ratio: 310 / 184;
+  height: auto;
+  opacity: .91;
+  background: var(--season-decoration) no-repeat right top / contain;
+  filter: drop-shadow(0 1px 3px #0006);
+  transform-origin: right top;
+}
+[data-season="spring"] { --season-decoration: url("../assets/seasonal/spring-blossoms.svg") }
+[data-season="summer"] { --season-decoration: url("../assets/seasonal/summer-sun.svg") }
+[data-season="autumn"] { --season-decoration: url("../assets/seasonal/autumn-branch.svg") }
+:is([data-season="spring"], [data-season="summer"], [data-season="autumn"]) footer::before {
+  width: clamp(110px, 14vw, 185px);
+  opacity: .52;
+}
+/* Slow, restrained movement; no floating shapes in spring or summer. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-season="spring"] .hero::after { animation: blossom-sway 9s ease-in-out infinite }
+  [data-season="summer"] .hero::after { animation: summer-breathe 12s ease-in-out infinite }
+  [data-season="autumn"] .hero::after { animation: blossom-sway 12s ease-in-out infinite }
+}
+@keyframes blossom-sway {
+  0%, 100% { transform: rotate(0) }
+  50% { transform: rotate(1.2deg) }
+}
+@keyframes summer-breathe {
+  0%, 100% { opacity: .86 }
+  50% { opacity: 1 }
+}
+@media (max-width: 760px) {
+  :is([data-season="spring"], [data-season="summer"], [data-season="autumn"]) .hero::after {
+    width: clamp(116px, 33vw, 153px);
+    right: 3px;
+    opacity: .86;
+  }
+  :is([data-season="spring"], [data-season="summer"], [data-season="autumn"]) footer::before {
+    width: 100px;
+    opacity: .4;
+  }
 }

@@ -26,10 +26,8 @@
   ];
   const particles = {
     winter: { count: 52, size: [1.8, 5], duration: [12, 23], opacity: [.36, .86] },
-    spring: { count: 16, size: [4, 8], duration: [19, 30], opacity: [.23, .5] },
-    autumn: { count: 14, size: [7, 15], duration: [19, 32], opacity: [.4, .73] },
-    christmas: { count: 60, size: [2, 5.7], duration: [12, 25], opacity: [.4, .9] },
-    halloween: { count: 14, size: [2, 5], duration: [21, 33], opacity: [.22, .61] }
+    autumn: { count: 22, size: [11, 23], duration: [18, 30], opacity: [.42, .78] },
+    christmas: { count: 60, size: [2, 5.7], duration: [12, 25], opacity: [.4, .9] }
   };
   const preference = "mico-seasonal-effects";
   let enabled = true;
@@ -43,7 +41,6 @@
     const month = Number(parts.find(part => part.type === "month").value);
     const day = Number(parts.find(part => part.type === "day").value);
     if (month === 12 || (month === 1 && day <= 6)) return "christmas";
-    if ((month === 10 && day >= 20) || (month === 11 && day <= 2)) return "halloween";
     return calendar[month - 1];
   }
 
@@ -54,7 +51,7 @@
     if (enabled) document.documentElement.dataset.season = season;
     else delete document.documentElement.dataset.season;
     scene.hidden = !animate;
-    trim.hidden = !enabled || !["christmas", "halloween"].includes(season);
+    trim.hidden = !enabled || !["christmas", "spring", "summer", "autumn"].includes(season);
     toggle.setAttribute("aria-pressed", String(enabled));
 
     if (renderedSeason === state) return;

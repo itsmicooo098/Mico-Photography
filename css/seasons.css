@@ -100,6 +100,11 @@
 @media (max-width: 920px) {
   .header-inner > .menu { margin: 0 0 0 auto }
   .seasonal-toggle { min-height: 40px }
+  #navigation .seasonal-toggle {
+    display: flex;
+    width: fit-content;
+    margin-top: 12px;
+  }
 }
 
 /* Seasonal light sits over the photograph. The site palette stays in site.css. */

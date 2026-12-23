@@ -4,6 +4,18 @@
   const scene = document.querySelector(".seasonal-scene");
   const trim = document.querySelector(".seasonal-trim");
   const toggle = document.querySelector(".seasonal-toggle");
+  const navigation = document.querySelector("#navigation");
+  const toggleHome = toggle.parentElement;
+  const mobileNavigation = matchMedia("(max-width: 920px)");
+
+  // Relocate the same button rather than duplicate its state or listeners.
+  function placeToggle() {
+    if (!navigation) return;
+    const destination = mobileNavigation.matches ? navigation : toggleHome;
+    if (toggle.parentElement !== destination) destination.append(toggle);
+  }
+  mobileNavigation.addEventListener("change", placeToggle);
+  placeToggle();
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const dateInBucharest = new Intl.DateTimeFormat("en", {
     timeZone: "Europe/Bucharest", month: "numeric", day: "numeric"
